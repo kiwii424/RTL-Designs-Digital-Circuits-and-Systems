@@ -1,0 +1,156 @@
+11 (2's complement + adder shift) 
+    cycle = 3.7
+    arae = 75392.856891
+    performance = 278,953.5704967
+
+    cycle = 3.6                          >> best
+    area = 77225.703254
+    performance = 278,012.5317144
+
+    cycle = 3.8
+    area =  75559.176795
+    performance = 287,124.871821
+
+    cycle = 3.5
+    area =  79767.072853
+    performance = 279,184.7549855
+
+    cycle = 3.4
+    area =  82597.839153
+    performance = 280,832.6531202
+
+10 (adder shift)
+    cycle = 4.0
+    area = 88179.537743
+    performance = 352,718.150972
+
+    cycle = 3.9
+
+    cycle = 3.8 (slack = -0.024)
+
+09 (remove comparator)
+    cycle 4.1 * 1
+    area =  86566.233969
+    performance = 354,921.5592729
+
+    cycle 4.2 * 1
+    area = 85508.438876
+
+08 (area restore 27 data)
+    cycle 4.2 * 1
+    area = 83083.493082
+    performance = 348,950.6709444
+
+    cycle 4.5 * 1 
+    area = 80186.198759
+    performance = 360,837.8944155
+
+    cycle 4.3 * 1
+    area =  82913.846718
+    performance = 356,529.5408874
+
+    cycle 4.1 * 1 (slack = -0.04)
+
+07 (indata -> compare -> count -> dff -> sum -> output) 
+    cycle 4.5 * 10 = 45
+    area = 154381.551903
+    performance = 6,947,169.835635
+
+    cycle 4.3 * 10 = 43
+    area = 179083.398429
+    performance = 7,700,586.132447
+
+    cycle 4.2 * 10 = 42
+    area = 174616.043365
+    performance = 7,333,873.82133
+
+    cycle 4.7 * 10 = 47
+    area = 151594.029089
+    performance = 7,124,919.367183
+
+    cycle 5.1 * 10 = 51
+    area = 147722.099721
+    performance = 7,533,827.085771
+
+    cycle 4.9 * 10 = 49
+    area =  151913.363449
+    performance = 7,443,754.809001
+
+06 (indata -> compare -> dff -> count -> output) 
+    cycle 5.1 * 10 = 51
+    area =  166416.467971
+    performance = 8,487,239.866521
+
+    cycle 5.5 * 10 = 55
+    area = 157445.167109
+    performance = 8,659,484.190995
+
+    cycle 5.3 * 10 = 53
+    area = 162777.386366
+    performance = 8,627,201.477398
+
+    cycle 5.2 * 10 = 52
+    area =  164819.795959
+    performance = 8,570,629.389868
+
+    cycle 5.0 * 10 (slack = -0.11)
+
+05 (pipeline)
+    cycle 5.5 * 20 = 110
+    area = 159916.682235
+    performance = 17,590,835.04585
+
+    cycle 6.0 * 20 =  120 ns
+    area =  155765.334967
+    performance = 18,691,840.19604
+
+    cycle 7.9 * 20 =  158 ns
+    area = 149102.556052
+    performance = 23,558,203.856216
+
+    cycle 5.0 * 20 =  100 ns (slack = -0.7)
+
+04  (directly comparator)
+    cycle time 7.9 * 10 = 79
+    area = 162055.557079
+
+03  (module comparator)
+    cycle time 7.9 * 10 = 79
+    area = 161729.569849
+
+02 (output -> combinational)  
+    cycle time 7.9 * 10 = 79
+    area = 156018.141287
+    performance = 12,325,433.161673
+
+    cycle time 7.8 * 10
+    area = 160079.675377
+
+01
+    cycle time 7.9 * 20 = 158 ns
+    area = 152512.115429
+    performance = 24,096,914.237782
+
+    cycle time 8.0 * 20 = 160
+    area = 152884.672481
+    performnce = 24,461,547.59696
+
+
+    cycle time 8.2 * 20 = 164 ns
+    area = 154245.169690
+    performance
+
+    cycle time 8.1 * 20 = 162 ns
+    area = 155166.582571
+    performance
+
+    cycle time 7.8 * 20 = 150
+    area = 157119.179481
+    performnce = 
+
+    cycle time 7.5 * 20 = 150
+    area = 164653.475203
+    performnce = 24,698,021.28045
+
+
+
