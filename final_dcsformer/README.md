@@ -18,11 +18,13 @@ A hardware block for an attention-style computation. It takes an 8 × 16 input m
 
 My first version (01) ran at cycle time 9.5 and took 345 cycles, with an area of about 284,000. In version 02 I advanced the multiply counter by 2 per step. That cut the cycles to 217, and I tightened the clock to 6.5; 6.0 failed timing.
 
-Next I tried four multipliers in parallel and stepped the weight counter by 2 (03, 185 cycles), stepped the sum counter by 2 instead (04, 201 cycles), and then did both (05, 169 cycles). Going back to two multipliers with both counters stepping by 2 (06) took 265 cycles and was clearly worse.
+Next I tried four multipliers in parallel and stepped the weight counter by 2 (03, 185 cycles), stepped the sum counter by 2 instead (04, 201 cycles), and then did both (05, 169 cycles). Each extra multiplier adds area, but the cycles fell by more, so the score kept dropping. Going back to two multipliers with both counters stepping by 2 (06) saved area but took 265 cycles, and the score was clearly worse.
 
 Removing the output state `S_out` (07) brought the cycles to 162. Adding a buffer `b[]` (08) brought them to 150 for a score of about 456 million. Taking the buffer out again with three multipliers (09) needed 210 cycles, which was worse.
 
-In the last versions (21 to 23) the design ran in 140 to 148 cycles, and I tightened the clock step by step from 6.0. At 4.0 it failed timing; the lowest score came at 4.2, the version I submitted.
+In the last versions (21 to 23) the design ran in 140 to 148 cycles, and I tightened the clock step by step from 6.0. Below 4.2 the area grew faster than the cycle time shrank: at 4.1 the area rose to about 511,000 and the score went up, and 4.0 failed timing. The lowest score came at 4.2, the version I submitted.
+
+The hardest bug came from control. Every state is driven by counters, and I first tried to share one counter between states. That created a loop I did not notice, and the first test pattern hung until I found and fixed it.
 
 **Score by version:** cycles × cycle time × area, best run of each version.
 

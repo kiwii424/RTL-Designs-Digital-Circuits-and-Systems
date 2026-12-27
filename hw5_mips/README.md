@@ -10,11 +10,13 @@ A pipelined processor for a subset of MIPS: `addi` and the R-type `add`, `and`, 
 
 My first version had three register stages: input, compute and output (01). That kept the input delay out of the arithmetic, but the compute stage did almost everything and held the critical path. Cycle time 2.4, area about 38,000.
 
-The input stage was mostly idle, so I tried moving decode into it (02). The area went down, but stage 1 plus the input delay kept the cycle time near 2.5, and the score got worse, so I dropped the idea.
+The input stage only used part of its cycle, so I tried moving decode into it (02). The area went down, but stage 1 now had to absorb the input external delay as well as the decode, and the cycle time would not go below about 2.5. The score got worse, so I dropped the idea.
 
-To shorten the critical path I added a register stage instead (03). The latency rose slightly and the area to about 39,000, but the cycle time fell to 2.0.
+The critical path was still the compute stage, so I split it with one more register stage (03). The latency rose slightly and the area to about 39,000, but over about 5,000 cycles a few extra cycles barely matter, while a shorter cycle time counts on every one of them. The cycle time fell to 2.0, and the score improved.
 
-Every stage was still carrying the whole instruction, so I trimmed it at each register (04). Rs and Rt only need 3 bits, the opcode needs 1 bit once the error check is done, and the immediate keeps all 15 bits only for I-type instructions; R-type keeps just Rd, the 4-bit function and the shift amount. At cycle time 2.0 the area fell from 38,992 to 30,979.
+Every stage was still carrying the whole instruction, and every carried bit costs flip-flops at each stage. So I trimmed it at each register (04). Rs and Rt only need 3 bits, the opcode needs 1 bit once the error check is done, and the immediate keeps all 15 bits only for I-type instructions; R-type keeps just Rd, the 4-bit function and the shift amount. At cycle time 2.0 the area fell from 38,992 to 30,979.
+
+One bug took a while: a signal I expected was missing from the waveform. Synthesis and simulation tools merge signals that do the same thing and remove unused ones, so I suspected two signals had been tied together by mistake. That led me to a place where I had mixed up blocking and non-blocking assignments.
 
 **Cycle-time sweep of the final version:** a shorter cycle needs more area, but the score still improved down to 1.8; 1.7 failed timing.
 
