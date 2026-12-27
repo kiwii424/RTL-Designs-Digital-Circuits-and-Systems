@@ -22,7 +22,7 @@ Next I tried four multipliers in parallel and stepped the weight counter by 2 (0
 
 Removing the output state `S_out` (07) brought the cycles to 162. Adding a buffer `b[]` (08) brought them to 150 for a score of about 456 million. Taking the buffer out again with three multipliers (09) needed 210 cycles, which was worse.
 
-In the last versions (21 to 23) the design ran in 140 to 148 cycles, and I tightened the clock step by step from 6.0 to 4.3; 4.0 failed timing.
+In the last versions (21 to 23) the design ran in 140 to 148 cycles, and I tightened the clock step by step from 6.0. At 4.0 it failed timing; the lowest score came at 4.2, the version I submitted.
 
 **Score by version:** cycles × cycle time × area, best run of each version.
 
@@ -32,7 +32,7 @@ In the last versions (21 to 23) the design ran in 140 to 148 cycles, and I tight
 | --- | --- | --- | --- | --- |
 | 01 | 345 | 9.5 | 283,552.3 | 929,342,730 |
 | 08 | 150 | 6.5 | 467,399.1 | 455,714,143 |
-| 23 | 148 | 4.3 | 483,369.2 | 307,616,139 |
+| 23 | 148 | 4.2 | 493,830.7 | 306,965,162 |
 
 Numbers from [optimization_log.txt](optimization_log.txt); the chart script is [make_dcsformer_score.py](../figures/make_dcsformer_score.py).
 

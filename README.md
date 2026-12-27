@@ -10,7 +10,7 @@ SystemVerilog designs I wrote in Fall 2024: five designs tuned for area and cycl
 | [hw4_motion_estimation](hw4_motion_estimation) | Block matching by sum of absolute differences | One-cycle datapath, two's-complement absolute value, 28-entry shift buffer, adders moved before the register to balance the stages | Cycle time 3.6, area 77,225.7 |
 | [hw5_mips](hw5_mips) | MIPS subset | Pipeline with instruction fields trimmed at each stage | Cycle time 1.8, area 33,500.2 |
 | [online_test_2024](online_test_2024) | Timed online test | Design written during the test | Area and latency of 8 versions in the log |
-| [final_dcsformer](final_dcsformer) | Matrix product, row averages and weighted sums | FSM with pipelined multiply-accumulate, half of the symmetric matrix stored | Cycle time 4.3, 148 cycles, area 483,369.2 |
+| [final_dcsformer](final_dcsformer) | Matrix product, row averages and weighted sums | FSM with pipelined multiply-accumulate, half of the symmetric matrix stored | Cycle time 4.2, 148 cycles, area 493,830.7 |
 | [labs](labs) | Weekly labs, including FIR filtering on a Zynq FPGA | Lab designs | FPGA FIR 22.9x faster than the software version |
 
 **Final project:** block diagram of the DCSformer FSM and datapath.
