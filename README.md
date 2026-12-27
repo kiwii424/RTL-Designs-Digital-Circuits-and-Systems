@@ -4,7 +4,7 @@ SystemVerilog designs I wrote in Fall 2024: five designs tuned for area and cycl
 
 | Folder | Design | What I did | Result |
 | --- | --- | --- | --- |
-| [hw1_calculation_task](hw1_calculation_task) | Combinational calculator, opcode plus six 4-bit inputs | Whole design except the provided register module | Design and report |
+| [hw1_calculation_task](hw1_calculation_task) | Combinational calculator, opcode plus six 4-bit inputs | 15-cell sorting network, then 8 opcode-selected operations | One-cycle combinational result |
 | [hw2_id_checker](hw2_id_checker) | ID number checker | Replaced multipliers and modulo with lookup tables and special cases | Area roughly halved, to about 5,000 |
 | [hw3_sales_fsm](hw3_sales_fsm) | Sale and restock controller | Four-state FSM with a handshake for restocking | Latency 0 when the item is in stock (report) |
 | [hw4_motion_estimation](hw4_motion_estimation) | Block matching by sum of absolute differences | One-cycle datapath, two's-complement absolute value, 28-entry shift buffer, adders moved before the register to balance the stages | Cycle time 3.6, area 77,225.7 |
