@@ -8,13 +8,24 @@ A combinational block that reads six 4-bit inputs and a 5-bit opcode and returns
 
 ## What I built
 
-- Sorting network: six values sorted with 15 two-input compare-and-swap cells in 6 levels (odd-even transposition), written as a reusable `comp` module wired level by level. No loops or sequential logic, so it synthesizes to a fixed comparator network.
-- Order select, `opcode[4:3]`: sorted ascending, sorted descending, inputs reversed, or inputs as given.
-- Operation, `opcode[2:0]`: 
+Everything is combinational, so the result is ready in the same cycle the inputs arrive.
+
+The sort is built from one small `comp` cell: a single comparator that drives two multiplexers, the smaller value on one output and the larger on the other. I wired 15 of these cells level by level into an odd-even transposition network, alternating between pairs (0,1), (2,3), (4,5) and pairs (1,2), (3,4). For n values, n such levels are enough to sort any input order, so six levels cover the six values, and the network has no loops or registers to synthesize. I checked the wiring in Python against every ordering of six distinct values.
+
+After the sort, `opcode[4:3]` picks the order of the six values:
+
+| `opcode[4:3]` | `n0` to `n5` |
+| --- | --- |
+| 11 | sorted, smallest first |
+| 10 | sorted, largest first |
+| 01 | inputs in reverse order |
+| 00 | inputs as given |
+
+Then `opcode[2:0]` picks the operation:
 
 | `opcode[2:0]` | Output |
 | --- | --- |
-| 000 | How many of the six values are at least their average |
+| 000 | How many of the six values are at least their average (rounded down) |
 | 001 | `n0 + n5` |
 | 010 | `(n3 * n4) / 2` |
 | 011 | `n0 + 2 * n2` |
@@ -23,9 +34,6 @@ A combinational block that reads six 4-bit inputs and a 5-bit opcode and returns
 | 110 | `n3 ^ n4` |
 | 111 | `n1 << 1` |
 
-`n0` to `n5` are the six values after the order select.
-
 ## Files
 
 - [CT.sv](CT.sv): the whole design. The `register_file` module at the end was provided and is unchanged; the rest is mine.
-- [report.pdf](report.pdf): my write-up in Chinese.

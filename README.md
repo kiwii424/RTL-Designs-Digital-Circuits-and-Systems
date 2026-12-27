@@ -25,6 +25,6 @@ Cycle time and area come from the `optimization_log.txt` in each folder, my synt
 
 ## What I wrote and what came from elsewhere
 
-- Mine: every `.sv` design here, the reports, and the optimization logs.
+- Mine: every `.sv` design here, the reports, and the optimization logs. I wrote all of it by hand in Fall 2024, without AI tools.
 - Provided: the specs, testbenches, patterns and synthesis scripts, the module templates, and the register module inside `CT.sv`. Only that register module is included. Lab 9 used the VLSI Signal Processing Lab's FPGA materials.
 - Without those testbenches these designs do not simulate on their own.
