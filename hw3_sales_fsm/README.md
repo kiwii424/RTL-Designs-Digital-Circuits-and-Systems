@@ -8,9 +8,9 @@ A shop controller for four products (nuggets, fried rice, apples, peaches). Each
 
 ## What I built
 
-- **Stock check in `S_idle`.** The order is registered on `in_valid` (so the logic does not share the cycle with the input delay) and compared against all four stock counters at once.
-- **Price and selling in separate states.** I first computed the price and sold in the same cycle to save area; that failed timing, so `S_cal` computes the price and `S_sell` splits the price and updates the stock one cycle later. With stock available, the output is ready with no extra latency.
-- **Restock handshake in `S_lack`.** The four items are restocked in turn. For each one the controller raises `valid_refri` or `valid_kitch`, drives `product_out` and `number_out`, and waits for the matching `ready` before updating the counter.
+- Stock check in `S_idle`: the order is registered on `in_valid` (so the logic does not share the cycle with the input delay) and compared against all four stock counters at once.
+- Price and selling in separate states: I first computed the price and sold in the same cycle to save area; that failed timing, so `S_cal` computes the price and `S_sell` splits the price and updates the stock one cycle later. With stock available, the output is ready with no extra latency.
+- Restock handshake in `S_lack`: the four items are restocked in turn. For each one the controller raises `valid_refri` or `valid_kitch`, drives `product_out` and `number_out`, and waits for the matching `ready` before updating the counter.
 - After the design passed, the remaining tuning brought the area down by about 300.
 
 **Original hand-drawn FSM** from my report:

@@ -8,11 +8,11 @@ Find where a small block best matches inside a larger search area, using the sum
 
 ## How the design changed
 
-1. **Pick the architecture before coding.** Since the score multiplies by the cycle count, the goal was a single cycle. Registers at the input and output would leave one long path, so the registers sit in the middle of the datapath and the last input byte goes straight into the arithmetic.
-2. **Absolute difference without a comparator.** The first version chose "bigger minus smaller" with if/else and extra subtractors. A compare module helped, and then two's complement removed the extra step: subtract once, check the sign bit, and negate if needed. Area and cycle time both went down.
-3. **Balance the two stages.** The critical path was in the large additions after the register, so I moved partial sums in front of it. Only the last input still has to pass the register before its add. Cycle time reached 3.4.
-4. **Smaller search buffer.** After the first SAD is computed, the first stored value is never needed again, so a 28-entry shift buffer replaces the full search area. Area fell from about 150,000 to about 80,000.
-5. **Small clean-ups.** Datapath logic moved from `always_comb` with counters to plain `assign`s, resets were removed from registers that do not need them, and signals were shared. Each saved a little more area.
+1. Pick the architecture before coding: since the score multiplies by the cycle count, the goal was a single cycle. Registers at the input and output would leave one long path, so the registers sit in the middle of the datapath and the last input byte goes straight into the arithmetic.
+2. Absolute difference without a comparator: the first version chose "bigger minus smaller" with if/else and extra subtractors. A compare module helped, and then two's complement removed the extra step: subtract once, check the sign bit, and negate if needed. Area and cycle time both went down.
+3. Balance the two stages: the critical path was in the large additions after the register, so I moved partial sums in front of it. Only the last input still has to pass the register before its add. Cycle time reached 3.4.
+4. Smaller search buffer: after the first SAD is computed, the first stored value is never needed again, so a 28-entry shift buffer replaces the full search area. Area fell from about 150,000 to about 80,000.
+5. Small clean-ups: datapath logic moved from `always_comb` with counters to plain `assign`s, resets were removed from registers that do not need them, and signals were shared. Each saved a little more area.
 
 **Score by version:** cycle time × cycles × area, best run of each version (log scale). Version 08 is the switch to one cycle.
 

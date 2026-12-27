@@ -8,11 +8,11 @@ A hardware block for an attention-style computation. It takes an 8 × 16 input m
 
 ## How it works
 
-1. **`S_in`:** the inputs fill `matrix[8][16]`. The multiply is pipelined and accumulates into `mm[8][8]`. Since I·Iᵀ is symmetric, only one side of the diagonal is stored.
-2. **`S_sum`:** each row of `mm` is summed, reading the missing half from its mirror entry.
-3. **`S_avg`:** the row sum is divided by 8.
-4. **`S_w`:** the averaged row and the weights are split into eight pipelined products and summed into one output row.
-5. **`S_wait`:** after the eighth row, the outputs are sent out and the FSM returns to `S_idle`.
+1. `S_in`: the inputs fill `matrix[8][16]`. The multiply is pipelined and accumulates into `mm[8][8]`. Since I·Iᵀ is symmetric, only one side of the diagonal is stored.
+2. `S_sum`: each row of `mm` is summed, reading the missing half from its mirror entry.
+3. `S_avg`: the row sum is divided by 8.
+4. `S_w`: the averaged row and the weights are split into eight pipelined products and summed into one output row.
+5. `S_wait`: after the eighth row, the outputs are sent out and the FSM returns to `S_idle`.
 
 ## How the score came down
 

@@ -8,11 +8,11 @@ Checks whether a 10-character national ID number is valid. The first character (
 
 ## How I cut the area
 
-1. **First pass, direct arithmetic.** Multipliers for the weights and `%` for the check. Area was over 10,000.
-2. **Comparators and adders** instead of the multipliers and modulo. Area dropped.
-3. **Lookup tables.** The weighted value of each character at each position is a small `case` table, and so is the final check. One variable went away and the area roughly halved, to about 5,000.
-4. **Special cases ahead of the tables.** A 0 always contributes 0 and a 9 contributes the position count, so those skip the table; positions 2, 5 and 9 use a comparison instead of a full 0 to 9 table.
-5. **Register first, compute next cycle.** Each digit is registered before use, so the arithmetic does not share the cycle with the input delay, and the combinational expressions sit outside the flip-flops. This also kept slack positive.
+1. First pass, direct arithmetic: multipliers for the weights and `%` for the check. Area was over 10,000.
+2. Comparators and adders instead of the multipliers and modulo. Area dropped.
+3. Lookup tables: the weighted value of each character at each position is a small `case` table, and so is the final check. One variable went away and the area roughly halved, to about 5,000.
+4. Special cases ahead of the tables: a 0 always contributes 0 and a 9 contributes the position count, so those skip the table; positions 2, 5 and 9 use a comparison instead of a full 0 to 9 table.
+5. Register first, compute next cycle: each digit is registered before use, so the arithmetic does not share the cycle with the input delay, and the combinational expressions sit outside the flip-flops. This also kept slack positive.
 
 Only the units digit of the running sum is kept (4 bits), since the check only needs `sum mod 10`.
 

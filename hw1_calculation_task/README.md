@@ -8,9 +8,9 @@ A combinational block that reads six 4-bit inputs and a 5-bit opcode and returns
 
 ## What I built
 
-- **Sorting network.** Six values sorted with 15 two-input compare-and-swap cells in 6 levels (odd-even transposition), written as a reusable `comp` module wired level by level. No loops or sequential logic, so it synthesizes to a fixed comparator tree.
-- **Order select, `opcode[4:3]`.** Sorted ascending, sorted descending, inputs reversed, or inputs as given.
-- **Operation, `opcode[2:0]`.**
+- Sorting network: six values sorted with 15 two-input compare-and-swap cells in 6 levels (odd-even transposition), written as a reusable `comp` module wired level by level. No loops or sequential logic, so it synthesizes to a fixed comparator network.
+- Order select, `opcode[4:3]`: sorted ascending, sorted descending, inputs reversed, or inputs as given.
+- Operation, `opcode[2:0]`: 
 
 | `opcode[2:0]` | Output |
 | --- | --- |
