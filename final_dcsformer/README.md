@@ -16,7 +16,13 @@ A hardware block for an attention-style computation. It takes an 8 × 16 input m
 
 ## How the score came down
 
-I kept a log of every version. Early versions changed how many multipliers ran in parallel (two, three or four) and when the sum and weight counters advanced; later ones removed an output state, added and removed buffers, and tightened the clock.
+My first version (01) ran at cycle time 9.5 and took 345 cycles, with an area of about 284,000. In version 02 I advanced the multiply counter by 2 per step. That cut the cycles to 217, and I tightened the clock to 6.5; 6.0 failed timing.
+
+Next I tried four multipliers in parallel and stepped the weight counter by 2 (03, 185 cycles), stepped the sum counter by 2 instead (04, 201 cycles), and then did both (05, 169 cycles). Going back to two multipliers with both counters stepping by 2 (06) took 265 cycles and was clearly worse.
+
+Removing the output state `S_out` (07) brought the cycles to 162. Adding a buffer `b[]` (08) brought them to 150 for a score of about 456 million. Taking the buffer out again with three multipliers (09) needed 210 cycles, which was worse.
+
+In the last versions (21 to 23) the design ran in 140 to 148 cycles, and I tightened the clock step by step from 6.0 to 4.3; 4.0 failed timing.
 
 **Score by version:** cycles × cycle time × area, best run of each version.
 

@@ -12,12 +12,13 @@ class Svg:
     def box(self, x, y, w, h, text, color=BLUE, fill=LIGHT, size=13, bold=False, sub=None):
         self.items.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="{fill}" stroke="{color}" stroke-width="1.6"/>')
         lines = text.split("\n")
-        n = len(lines) + (1 if sub else 0)
+        subs = sub.split("\n") if sub else []
+        n = len(lines) + len(subs)
         top = y + h / 2 - (n - 1) * (size + 3) / 2
         for i, line in enumerate(lines):
             self.text(x + w / 2, top + i * (size + 3), line, size=size, bold=bold)
-        if sub:
-            self.text(x + w / 2, top + len(lines) * (size + 3), sub, size=size - 2, color=INK2)
+        for j, line in enumerate(subs):
+            self.text(x + w / 2, top + (len(lines) + j) * (size + 3), line, size=size - 2, color=INK2)
 
     def circle(self, cx, cy, r, text, color=BLUE, fill=LIGHT, size=13):
         self.items.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{fill}" stroke="{color}" stroke-width="1.6"/>')

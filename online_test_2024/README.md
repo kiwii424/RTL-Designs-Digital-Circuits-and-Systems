@@ -8,7 +8,11 @@ Written during a timed online test. The design reads the constraints of a small 
 
 ## What I tried
 
-The first version checked one point per cycle. Each later version copied the check logic to cover more points at once: 2, 3 and then 4 x values per cycle, then 4 x by 2 y, then 4 x by 3 y. Latency fell from 15,526 to 2,261 while the area grew from about 34,000 to 133,000. Version 07 had the lowest product; version 08 added the edge handling from version 04 on top and came out slightly worse.
+My first version checked one point per cycle: latency 15,526 at an area of about 34,000. Latency dominated the product, so each later version copied the check logic to test more points at once. Checking 2 x values per cycle cut the latency to 8,677, 3 to 6,273 and 4 to 5,087, while the area grew to about 68,000.
+
+Then I copied in the y direction as well. 4 x by 2 y brought the latency to 2,971, and 4 x by 3 y to 2,261 at an area of about 133,000, which gave the lowest latency × area (version 07).
+
+Version 04 had added edge handling; it lowered the latency a little but cost more area than it saved. Version 08 put that edge handling on top of version 07 and came out slightly worse for the same reason.
 
 **Latency against area for the 8 versions:** version 07 has the lowest latency × area.
 

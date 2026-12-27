@@ -8,10 +8,13 @@ A pipelined processor for a subset of MIPS: `addi` and the R-type `add`, `and`, 
 
 ## How the design changed
 
-1. Three register stages first: input, compute, output. This keeps the input delay out of the arithmetic, but the compute stage did almost everything and held the critical path.
-2. Decode in stage 1: smaller, but stage 1 plus the input delay kept the cycle time near 2.5 and the score got worse, so I dropped it.
-3. Split the compute stage: one more register stage raised the latency slightly and the area to about 39,000, but the cycle time fell to about 2.0.
-4. Trim fields at every stage: Rs and Rt only need 3 bits, the opcode needs 1 bit once the error check is done, and the immediate keeps all 15 bits only for I-type instructions; R-type keeps just Rd, the 4-bit function and the shift amount. At cycle time 2.0 the area fell from 38,992 to 30,979.
+My first version had three register stages: input, compute and output (01). That kept the input delay out of the arithmetic, but the compute stage did almost everything and held the critical path. Cycle time 2.4, area about 38,000.
+
+The input stage was mostly idle, so I tried moving decode into it (02). The area went down, but stage 1 plus the input delay kept the cycle time near 2.5, and the score got worse, so I dropped the idea.
+
+To shorten the critical path I added a register stage instead (03). The latency rose slightly and the area to about 39,000, but the cycle time fell to 2.0.
+
+Every stage was still carrying the whole instruction, so I trimmed it at each register (04). Rs and Rt only need 3 bits, the opcode needs 1 bit once the error check is done, and the immediate keeps all 15 bits only for I-type instructions; R-type keeps just Rd, the 4-bit function and the shift amount. At cycle time 2.0 the area fell from 38,992 to 30,979.
 
 **Cycle-time sweep of the final version:** a shorter cycle needs more area, but the score still improved down to 1.8; 1.7 failed timing.
 
