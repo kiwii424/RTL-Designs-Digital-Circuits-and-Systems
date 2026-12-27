@@ -1,4 +1,4 @@
-# RTL designs: digital circuits and systems
+# RTL designs in SystemVerilog
 
 SystemVerilog designs I wrote in Fall 2024: five designs tuned for area and cycle time, a timed online test, a final project, and weekly labs including an FPGA accelerator. Each of the five designs was ranked by a score combining cycle time, latency and synthesized area.
 
@@ -26,5 +26,5 @@ Cycle time and area come from the `optimization_log.txt` in each folder, my synt
 ## What I wrote and what came from elsewhere
 
 - Mine: every `.sv` design here, the reports, and the optimization logs.
-- Provided with the assignments: the specs, testbenches, patterns and synthesis scripts, the module templates, and the register module inside `CT.sv`. Only that register module is included. Lab 9 used the VLSI Signal Processing Lab's FPGA materials.
+- Provided: the specs, testbenches, patterns and synthesis scripts, the module templates, and the register module inside `CT.sv`. Only that register module is included. Lab 9 used the VLSI Signal Processing Lab's FPGA materials.
 - Without those testbenches these designs do not simulate on their own.
